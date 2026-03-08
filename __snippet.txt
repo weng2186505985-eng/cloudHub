@@ -1,0 +1,12 @@
+﻿def wait_host_port_ready(host: str, port: int, timeout_sec: int = 60) -> bool:
+    deadline = time.time() + timeout_sec
+    while time.time() < deadline:
+        try:
+            with socket.create_connection((host, port), timeout=2):
+                return True
+        except OSError:
+            time.sleep(1)
+    return False
+
+
+def _ensure_image(client, docker_image_tag: str) -> None:
